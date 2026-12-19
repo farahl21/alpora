@@ -1,0 +1,51 @@
+/* Scoped equivalents for SnowKenBurns' original Tailwind utilities. */
+.winter-hero.relative, .winter-hero .relative { position: relative }
+.winter-hero.isolate { isolation: isolate }
+.winter-hero.h-screen { height: 100vh; height: 100svh; min-height: 430px }
+.winter-hero.w-full, .winter-hero .w-full { width: 100% }
+.winter-hero.overflow-hidden, .winter-hero .overflow-hidden { overflow: hidden }
+.winter-hero.bg-black { background: var(--page) }
+.winter-hero .bg-black { background: #000 }
+.winter-hero.text-white { color: #fff }
+.winter-hero .absolute { position: absolute }
+.winter-hero .inset-0 { inset: 0 }
+.winter-hero .bg-cover { background-size: cover }
+.winter-hero .bg-center { background-position: center }
+.winter-hero .will-change-transform { will-change: transform }
+.winter-hero .pointer-events-none { pointer-events: none }
+.winter-hero .z-10 { z-index: 10 }
+.winter-hero .flex { display: flex }
+.winter-hero .h-full { height: 100% }
+.winter-hero .flex-col { flex-direction: column }
+.winter-hero .items-center { align-items: center }
+.winter-hero .justify-center { justify-content: center }
+.winter-hero .px-6 { padding-inline: var(--gutter) }
+.winter-hero .text-center { text-align: center }
+
+.winter-eyebrow { font-size: .76rem; letter-spacing: .22em; font-weight: 800 }
+.winter-title {
+  max-width: 13ch;
+  margin-block: 14px 18px;
+  font: 700 clamp(3.9rem, 9.5vw, 9.75rem)/.88 var(--display);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.winter-eyebrow, .winter-title, .winter-description { text-shadow: 0 2px 8px #000b, 0 1px 2px #000 }
+.winter-description { max-width: 47ch; color: white; font-size: clamp(.92rem, 1.3vw, 1.11rem); font-weight: 650 }
+.winter-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px }
+.winter-actions a:focus-visible { outline-color: white }
+.direction-aware-hover { display: block; width: 100%; height: 100%; overflow: hidden }
+.direction-aware-hover img { width: 100%; height: 100%; object-fit: cover }
+@media (prefers-reduced-motion: no-preference) {
+  .direction-aware-hover img { transition: transform 450ms var(--ease) }
+  .product-card:has(.product-line a:focus-visible) .direction-aware-hover img { transform: scale(1.09) }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .direction-aware-hover[data-direction="top"] { --image-y: 2.5% }
+  .direction-aware-hover[data-direction="bottom"] { --image-y: -2.5% }
+  .direction-aware-hover[data-direction="left"] { --image-x: 2.5% }
+  .direction-aware-hover[data-direction="right"] { --image-x: -2.5% }
+  .direction-aware-hover[data-direction]:hover img {
+    transform: translate(var(--image-x, 0), var(--image-y, 0)) scale(1.09);
+  }
+}
